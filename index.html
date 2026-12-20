@@ -35,9 +35,9 @@ h1{margin:12px 0 4px;font-weight:400;font-size:clamp(42px,7vw,76px);letter-spaci
 .puzzletitle{font-size:clamp(25px,4vw,36px);font-weight:400;letter-spacing:.035em;margin:0 0 5px;color:#2a2119}
 .kicker{margin:0 0 22px;color:#795f3d;font:10px "Courier New",monospace;letter-spacing:.22em;text-transform:uppercase}
 .instructions{max-width:700px;margin:0 0 22px;color:#34291f;font-size:16px}
-.matrix{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));width:min(100%,430px);border-top:1px solid #5d4a31;border-left:1px solid #5d4a31;margin:22px auto 18px;background:#bca77e}
+.matrix{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));width:min(100%,430px);border-top:1px solid #5d4a31;border-left:1px solid #5d4a31;margin:22px auto 18px;background:#bca77e}
 .matrix div{aspect-ratio:1;display:grid;place-items:center;border-right:1px solid #5d4a31;border-bottom:1px solid #5d4a31;font:clamp(14px,2.7vw,21px) "Courier New",monospace;color:#30251a}
-.matrix div:nth-child(-n+6){background:#8f7955;color:#f0e1c2;font-size:10px}
+.matrix div:nth-child(-n+7){background:#8f7955;color:#f0e1c2;font-size:10px}
 .cipher{margin:18px 0;padding:16px 12px;border-top:1px solid #7d684766;border-bottom:1px solid #7d684766;text-align:center;color:#3b2b1d;font:clamp(17px,3vw,24px) "Courier New",monospace;letter-spacing:.2em;overflow-wrap:anywhere}
 .note{font-size:13px;color:#67543c;font-style:italic;margin:9px 0}
 .formrow{display:flex;gap:10px;margin-top:25px;align-items:stretch;position:relative;z-index:2}
@@ -90,12 +90,13 @@ h1{margin:12px 0 4px;font-weight:400;font-size:clamp(42px,7vw,76px);letter-spaci
         <p class="kicker">Coordinate transposition / 6 × 6</p>
         <p class="instructions">Перед тобой таблица координат. Первая цифра пары обозначает строку, вторая — столбец. Но последовательность записана в обратном направлении: начни с последней пары и двигайся к первой.</p>
         <div class="matrix" aria-label="Таблица координат шесть на шесть">
-          <div>·</div><div>1</div><div>2</div><div>3</div><div>4</div><div>5</div>
-          <div>1</div><div>A</div><div>B</div><div>C</div><div>D</div><div>E</div>
-          <div>2</div><div>G</div><div>H</div><div>I</div><div>J</div><div>K</div>
-          <div>3</div><div>M</div><div>N</div><div>O</div><div>P</div><div>Q</div>
-          <div>4</div><div>S</div><div>T</div><div>U</div><div>V</div><div>W</div>
-          <div>5</div><div>Y</div><div>Z</div><div>0</div><div>1</div><div>2</div>
+          <div>·</div><div>1</div><div>2</div><div>3</div><div>4</div><div>5</div><div>6</div>
+          <div>1</div><div>A</div><div>B</div><div>C</div><div>D</div><div>E</div><div>F</div>
+          <div>2</div><div>G</div><div>H</div><div>I</div><div>J</div><div>K</div><div>L</div>
+          <div>3</div><div>M</div><div>N</div><div>O</div><div>P</div><div>Q</div><div>R</div>
+          <div>4</div><div>S</div><div>T</div><div>U</div><div>V</div><div>W</div><div>X</div>
+          <div>5</div><div>Y</div><div>Z</div><div>0</div><div>1</div><div>2</div><div>3</div>
+          <div>6</div><div>4</div><div>5</div><div>6</div><div>7</div><div>8</div><div>9</div>
         </div>
         <div class="cipher">46 · 23 · 36 · 42 · 11 · 31</div>
         <p class="note">Читай пары справа налево. Не меняй местами цифры внутри пары.</p>
