@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#11100f">
+<meta name="description" content="THE ARCHIVE — последовательность шифров и логических задач.">
+<title>THE ARCHIVE — Liber Lacunae</title>
+<style>
+:root{color-scheme:dark;--bg:#11100f;--bg2:#191714;--ink:#211b16;--paper:#c6b38d;--paper2:#dfcfaa;--muted:#8b806d;--gold:#a58b5c;--red:#783d32;--line:rgba(198,179,141,.22);--white:#e4ddcf}
+*{box-sizing:border-box}
+html{min-height:100%;background:var(--bg)}
+body{margin:0;min-height:100vh;color:var(--white);font:15px/1.6 Georgia,"Times New Roman",serif;background:radial-gradient(ellipse at 50% 0%,#30271d 0,#171512 42%,#0d0d0c 100%);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.11;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.28'/%3E%3C/svg%3E")}
+a{color:inherit}
+.shell{width:min(1120px,calc(100% - 36px));margin:auto;padding:34px 0 64px;position:relative}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:18px;border-bottom:1px solid var(--line);padding:0 0 17px;color:#a89a80;font:10px/1.4 "Courier New",monospace;letter-spacing:.2em;text-transform:uppercase}
+.status{display:flex;align-items:center;gap:9px}.dot{width:6px;height:6px;border-radius:50%;background:#a58b5c;box-shadow:0 0 12px #a58b5c}
+.hero{text-align:center;padding:58px 0 36px}
+.eyebrow{color:var(--gold);font:11px "Courier New",monospace;letter-spacing:.32em;text-transform:uppercase}
+h1{margin:12px 0 4px;font-weight:400;font-size:clamp(42px,7vw,76px);letter-spacing:.12em;color:var(--paper2);text-shadow:0 2px 26px #000}
+.subtitle{margin:0;color:#9f927c;font-size:17px;font-style:italic;letter-spacing:.04em}
+.rule{display:flex;align-items:center;gap:14px;justify-content:center;margin:27px auto 0;color:#8e7954;font:10px "Courier New",monospace;letter-spacing:.18em}
+.rule:before,.rule:after{content:"";height:1px;width:min(100px,16vw);background:linear-gradient(90deg,transparent,#8e7954)}
+.rule:after{transform:scaleX(-1)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:24px;align-items:start}
+.manuscript{position:relative;background:linear-gradient(135deg,rgba(222,204,165,.98),rgba(183,160,119,.98));color:var(--ink);padding:clamp(24px,5vw,54px);box-shadow:0 22px 60px #0009,inset 0 0 55px #6b543322;border:1px solid #6b5638}
+.manuscript:before{content:"";position:absolute;inset:9px;border:1px solid #5e4a303b;pointer-events:none}
+.manuscript:after{content:"";position:absolute;inset:17px;border:1px solid #5e4a301b;pointer-events:none}
+.corner{position:absolute;width:25px;height:25px;border-color:#6b5638;opacity:.65}.tl{top:14px;left:14px;border-top:1px solid;border-left:1px solid}.tr{top:14px;right:14px;border-top:1px solid;border-right:1px solid}.bl{bottom:14px;left:14px;border-bottom:1px solid;border-left:1px solid}.br{bottom:14px;right:14px;border-bottom:1px solid;border-right:1px solid}
+.foliohead{display:flex;justify-content:space-between;gap:12px;align-items:center;border-bottom:1px solid #6b563866;padding-bottom:13px;color:#68553c;font:10px "Courier New",monospace;letter-spacing:.18em;text-transform:uppercase}
+.foliohead span:last-child{font-variant-numeric:tabular-nums}
+.puzzle{display:none;position:relative;z-index:1;padding-top:27px}.puzzle.active{display:block;animation:appear .5s ease}
+@keyframes appear{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+.puzzletitle{font-size:clamp(25px,4vw,36px);font-weight:400;letter-spacing:.035em;margin:0 0 5px;color:#2a2119}
+.kicker{margin:0 0 22px;color:#795f3d;font:10px "Courier New",monospace;letter-spacing:.22em;text-transform:uppercase}
+.instructions{max-width:700px;margin:0 0 22px;color:#34291f;font-size:16px}
+.matrix{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));width:min(100%,430px);border-top:1px solid #5d4a31;border-left:1px solid #5d4a31;margin:22px auto 18px;background:#bca77e}
+.matrix div{aspect-ratio:1;display:grid;place-items:center;border-right:1px solid #5d4a31;border-bottom:1px solid #5d4a31;font:clamp(14px,2.7vw,21px) "Courier New",monospace;color:#30251a}
+.matrix div:nth-child(-n+6){background:#8f7955;color:#f0e1c2;font-size:10px}
+.cipher{margin:18px 0;padding:16px 12px;border-top:1px solid #7d684766;border-bottom:1px solid #7d684766;text-align:center;color:#3b2b1d;font:clamp(17px,3vw,24px) "Courier New",monospace;letter-spacing:.2em;overflow-wrap:anywhere}
+.note{font-size:13px;color:#67543c;font-style:italic;margin:9px 0}
+.formrow{display:flex;gap:10px;margin-top:25px;align-items:stretch;position:relative;z-index:2}
+.answer{min-width:0;flex:1;background:#eadbb9aa;border:1px solid #806c4c;border-radius:0;padding:13px 15px;color:#211b16;font:15px "Courier New",monospace;letter-spacing:.13em;outline:none}
+.answer:focus{border-color:#4c3923;box-shadow:0 0 0 2px #806c4c33}
+.answer::placeholder{color:#806f55;letter-spacing:.04em}
+.submit{border:1px solid #4a3825;background:#30261c;color:#e1cfaa;padding:0 22px;min-height:48px;font:11px "Courier New",monospace;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;transition:.2s}
+.submit:hover{background:#4a3927;transform:translateY(-1px)}.submit:disabled{opacity:.5;cursor:wait;transform:none}
+.feedback{min-height:25px;margin:12px 0 0;color:#6c3328;font:13px "Courier New",monospace}
+.complete{display:none;position:relative;z-index:1;text-align:center;padding:45px 10px 20px}.complete.show{display:block;animation:appear .8s ease}
+.complete h2{font-size:35px;font-weight:400;color:#30251b}.complete p{max-width:520px;margin:12px auto 24px;color:#55442f}
+.final-link{display:inline-block;text-decoration:none;background:#30261c;color:#e5d4b2;border:1px solid #4a3825;padding:15px 24px;font:11px "Courier New",monospace;letter-spacing:.16em;text-transform:uppercase;transition:.2s}
+.final-link:hover{background:#4a3927;transform:translateY(-2px)}
+.side{display:flex;flex-direction:column;gap:16px}
+.sidecard{border:1px solid var(--line);background:linear-gradient(160deg,#201d18cc,#131210cc);padding:20px}
+.sidehead{color:#9e8a66;font:10px "Courier New",monospace;letter-spacing:.2em;text-transform:uppercase;margin:0 0 16px}
+.steps{display:flex;flex-direction:column;gap:12px}
+.step{display:flex;align-items:center;gap:12px;color:#8e8679;font-size:13px}
+.stepnum{width:26px;height:26px;display:grid;place-items:center;border:1px solid #5c5346;border-radius:50%;font:11px "Courier New",monospace;flex:none}
+.step.current{color:#e0d3bc}.step.current .stepnum{border-color:#b39a6c;color:#e0d3bc;box-shadow:0 0 15px #a58b5c22}
+.step.done .stepnum{background:#6b5839;border-color:#9d8458;color:#f1e4c9}
+.sidecopy{color:#8c8272;font-size:13px;margin:0}
+.sigildeco{width:100%;height:auto;opacity:.62;display:block;margin:6px auto 0}
+.footer{display:flex;justify-content:space-between;gap:16px;margin-top:26px;padding-top:17px;border-top:1px solid var(--line);color:#71695e;font:10px "Courier New",monospace;letter-spacing:.14em;text-transform:uppercase}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.side{display:grid;grid-template-columns:1fr 1fr}.sidecard:last-child{display:none}.hero{padding:42px 0 28px}}
+@media(max-width:520px){.shell{width:min(100% - 22px,1120px);padding-top:20px}.topline{font-size:9px;letter-spacing:.12em}.side{grid-template-columns:1fr}.sidecard{padding:15px}.steps{flex-direction:row;justify-content:space-between}.step{gap:7px;font-size:11px}.stepnum{width:23px;height:23px}.manuscript{padding:25px 19px}.formrow{flex-direction:column}.submit{min-height:45px}.footer{flex-direction:column}.foliohead{font-size:9px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="topline">
+    <span>Independent puzzle sequence / 019</span>
+    <span class="status"><i class="dot"></i> archive open</span>
+  </header>
+  <section class="hero">
+    <div class="eyebrow">A study in ciphers and absence</div>
+    <h1>THE ARCHIVE</h1>
+    <p class="subtitle">Liber Lacunae — три фолио, одна последовательность</p>
+    <div class="rule">INDEX · 01—03 · NULL</div>
+  </section>
+
+  <main class="layout">
+    <section class="manuscript" aria-live="polite">
+      <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+      <div class="foliohead"><span id="folio-label">Liber I · координатная решётка</span><span id="folio-number">fol. 01 / 03</span></div>
+
+      <article class="puzzle active" data-stage="1">
+        <h2 class="puzzletitle">Первое фолио</h2>
+        <p class="kicker">Coordinate transposition / 6 × 6</p>
+        <p class="instructions">Перед тобой таблица координат. Первая цифра пары обозначает строку, вторая — столбец. Но последовательность записана в обратном направлении: начни с последней пары и двигайся к первой.</p>
+        <div class="matrix" aria-label="Таблица координат шесть на шесть">
+          <div>·</div><div>1</div><div>2</div><div>3</div><div>4</div><div>5</div>
+          <div>1</div><div>A</div><div>B</div><div>C</div><div>D</div><div>E</div>
+          <div>2</div><div>G</div><div>H</div><div>I</div><div>J</div><div>K</div>
+          <div>3</div><div>M</div><div>N</div><div>O</div><div>P</div><div>Q</div>
+          <div>4</div><div>S</div><div>T</div><div>U</div><div>V</div><div>W</div>
+          <div>5</div><div>Y</div><div>Z</div><div>0</div><div>1</div><div>2</div>
+        </div>
+        <div class="cipher">46 · 23 · 36 · 42 · 11 · 31</div>
+        <p class="note">Читай пары справа налево. Не меняй местами цифры внутри пары.</p>
+      </article>
+
+      <article class="puzzle" data-stage="2">
+        <h2 class="puzzletitle">Второе фолио</h2>
+        <p class="kicker">Polyalphabetic substitution / Vigenère</p>
+        <p class="instructions">Используй результат первого фолио как ключ. Алфавит нумеруется от A = 0 до Z = 25. Каждый знак шифротекста получен сложением открытого текста и соответствующего знака ключа по модулю 26. Для восстановления вычти ключ.</p>
+        <div class="cipher">E I E V V Z Q</div>
+        <p class="note">Ключ повторяется с начала, если его длины не хватает. Пробелы в ответе не нужны.</p>
+      </article>
+
+      <article class="puzzle" data-stage="3">
+        <h2 class="puzzletitle">Третье фолио</h2>
+        <p class="kicker">Affine transformation / modulo 26</p>
+        <p class="instructions">Последний шифр построен по формуле <strong>C ≡ 5P + 8 (mod 26)</strong>. A = 0, B = 1 … Z = 25. Найди обратное к 5 по модулю 26, затем восстанови исходные буквы. Вводи только слово.</p>
+        <div class="cipher">I N U C V S C</div>
+        <p class="note">Проверка: обратный множитель должен давать остаток 1 при умножении на 5 по модулю 26.</p>
+      </article>
+
+      <section class="complete" id="complete">
+        <div class="eyebrow">Sequence complete</div>
+        <h2>Пробел найден.</h2>
+        <p>Три решения образуют единую последовательность. Следующий этап находится вне этого архива.</p>
+        <a class="final-link" href="https://zaz1kfn.github.io/THE-NULL-ORDER/" rel="noopener">Перейти к THE NULL ORDER ↗</a>
+      </section>
+
+      <form class="formrow" id="answer-form">
+        <input class="answer" id="answer" name="answer" maxlength="100" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Ввести решение…" aria-label="Ответ">
+        <button class="submit" id="submit" type="submit">Проверить</button>
+      </form>
+      <p class="feedback" id="feedback" role="status" aria-live="polite"></p>
+    </section>
+
+    <aside class="side">
+      <section class="sidecard">
+        <h2 class="sidehead">Sequence index</h2>
+        <div class="steps">
+          <div class="step current" data-step="1"><span class="stepnum">I</span><span>Фолио I</span></div>
+          <div class="step" data-step="2"><span class="stepnum">II</span><span>Фолио II</span></div>
+          <div class="step" data-step="3"><span class="stepnum">III</span><span>Фолио III</span></div>
+        </div>
+      </section>
+      <section class="sidecard">
+        <h2 class="sidehead">Marginalia</h2>
+        <p class="sidecopy">Каждый ответ открывает только следующий лист. Порядок важен. Решения проверяются вне страницы.</p>
+        <svg class="sigildeco" viewBox="0 0 220 220" aria-hidden="true">
+          <circle cx="110" cy="110" r="92" fill="none" stroke="#9b835a" stroke-width="1"/>
+          <circle cx="110" cy="110" r="81" fill="none" stroke="#9b835a" stroke-width=".6" stroke-dasharray="2 5"/>
+          <path d="M110 27L145 87L183 110L145 133L110 193L75 133L37 110L75 87Z" fill="none" stroke="#9b835a" stroke-width="1.2"/>
+          <path d="M110 27L110 193M37 110H183M75 87L145 133M145 87L75 133" fill="none" stroke="#9b835a" stroke-width=".7"/>
+          <circle cx="110" cy="110" r="18" fill="none" stroke="#9b835a"/>
+          <circle cx="110" cy="110" r="3" fill="#9b835a"/>
+        </svg>
+      </section>
+      <section class="sidecard">
+        <h2 class="sidehead">Protocol</h2>
+        <p class="sidecopy">Не отправляй десятки случайных вариантов. Частые неверные попытки временно ограничиваются. Прогресс сохраняется на сервере для этого браузера.</p>
+      </section>
+    </aside>
+  </main>
+
+  <footer class="footer"><span>THE ARCHIVE / Liber Lacunae</span><span>Three folia · one sequence</span></footer>
+</div>
+<script>
+(() => {
+  const API = "https://zhxheoayhtwckeulbqyt.supabase.co/functions/v1/archive-gate";
+  const PUBLIC_KEY = "sb_publishable_Bpxcz56TtQlsWZdkcdL99w_FYwmpDg-";
+  const form = document.getElementById("answer-form");
+  const input = document.getElementById("answer");
+  const submit = document.getElementById("submit");
+  const feedback = document.getElementById("feedback");
+  const complete = document.getElementById("complete");
+  const label = document.getElementById("folio-label");
+  const number = document.getElementById("folio-number");
+  const titles = ["Liber I · координатная решётка","Liber II · полиалфавитный шифр","Liber III · аффинное преобразование"];
+  let stage = 1;
+  let busy = false;
+
+  function playerId() {
+    let id = localStorage.getItem("archive_player_id");
+    if (!id || !/^[0-9a-f-]{36}$/i.test(id)) {
+      id = crypto.randomUUID();
+      localStorage.setItem("archive_player_id", id);
+    }
+    return id;
+  }
+
+  async function request(payload) {
+    const response = await fetch(API, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "apikey": PUBLIC_KEY },
+      body: JSON.stringify({ ...payload, player_id: playerId() })
+    });
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok && response.status !== 429) throw new Error(data.error || "service_unavailable");
+    return { data, status: response.status };
+  }
+
+  function render(nextStage, done) {
+    stage = nextStage;
+    document.querySelectorAll(".puzzle").forEach(el => el.classList.toggle("active", Number(el.dataset.stage) === stage && !done));
+    document.querySelectorAll(".step").forEach(el => {
+      const n = Number(el.dataset.step);
+      el.classList.toggle("current", n === stage && !done);
+      el.classList.toggle("done", n < stage || done);
+    });
+    if (done) {
+      form.hidden = true;
+      feedback.textContent = "";
+      complete.classList.add("show");
+      label.textContent = "Liber · завершено";
+      number.textContent = "fol. 03 / 03";
+      return;
+    }
+    label.textContent = titles[stage - 1];
+    number.textContent = "fol. 0" + stage + " / 03";
+    input.value = "";
+    feedback.textContent = "";
+  }
+
+  async function load() {
+    try {
+      const { data } = await request({ action: "status" });
+      if (data.completed) render(4, true);
+      else render(Math.min(3, Math.max(1, Number(data.stage) || 1)), false);
+    } catch {
+      feedback.textContent = "Проверка недоступна. Обнови страницу немного позже.";
+      submit.disabled = true;
+    }
+  }
+
+  form.addEventListener("submit", async event => {
+    event.preventDefault();
+    if (busy || !input.value.trim()) return;
+    busy = true;
+    submit.disabled = true;
+    feedback.textContent = "Проверка…";
+    try {
+      const { data, status } = await request({ action: "submit", stage, answer: input.value });
+      if (status === 429 || data.error === "rate_limited") {
+        feedback.textContent = "Слишком много попыток. Сделай паузу и вернись позже.";
+      } else if (data.ok && data.completed) {
+        render(4, true);
+      } else if (data.ok) {
+        feedback.textContent = "Решение принято. Открывается следующий лист…";
+        render(Number(data.stage), false);
+      } else if (data.error === "stage_mismatch") {
+        await load();
+      } else {
+        feedback.textContent = "Ответ не совпадает. Проверь порядок операций.";
+        input.select();
+      }
+    } catch {
+      feedback.textContent = "Связь с архивом потеряна. Попробуй позже.";
+    } finally {
+      busy = false;
+      submit.disabled = false;
+    }
+  });
+
+  load();
+})();
+</script>
+</body>
+</html>
